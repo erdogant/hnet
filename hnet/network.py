@@ -194,7 +194,7 @@ def cluster_comparison_centralities(G, width=5, height=4, showfig=False, methodt
     
     # Store
     df=pd.DataFrame([*G.nodes.values()])
-    df.set_index(np.array([*G.nodes.keys()]), inplace=True)
+    df = df.set_index(np.array([*G.nodes.keys()]))
     
     # Make plots
     for centrality in centralities:
@@ -308,7 +308,7 @@ def G2df(G, node_color=None, node_label=None, node_size=100, edge_distance_minma
         I=df_nodes['node_name']==uinodes[i]
         df_nodes['index_value'].loc[I]=i
     
-    df_nodes.set_index(df_nodes['index_value'], inplace=True)
+    df_nodes = df_nodes.set_index(df_nodes['index_value'])
     del df_nodes['index_value']
     
     # Include width and weights

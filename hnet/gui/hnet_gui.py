@@ -275,7 +275,7 @@ def network_graph(alphaRange, NodeToSearch, network_layout, HNET_OUT=None):
     #print(alphaRange)
     I = edge1['Weight'].values >= np.min(alphaRange)
     edge1 = edge1.loc[I,:]
-    edge1.reset_index(drop=True, inplace=True)
+    edge1 = edge1.reset_index(drop=True)
     nodeSet= np.unique(list(edge1['Source'])+list(edge1['Target']))
 
     # to define the centric point of the networkx layout

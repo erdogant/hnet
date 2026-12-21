@@ -109,5 +109,5 @@ def adjmat2vec(adjmat, min_weight=1):
     Iloc = Iloc1 & Iloc2
     # Take only connected nodes
     adjmat = adjmat.loc[Iloc,:]
-    adjmat.reset_index(drop=True, inplace=True)
+    adjmat = adjmat.reset_index(drop=True)
     return(adjmat)

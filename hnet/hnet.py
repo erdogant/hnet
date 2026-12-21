@@ -363,7 +363,7 @@ class hnet():
         # Store
         df_feat_importance = pd.DataFrame(data=np.c_[Pcounts, Psum, Pcorr], columns=['degree', 'Psum', 'Pcorr'])
         df_feat_importance.index = uilabx
-        df_feat_importance.sort_values(by='Pcorr', ascending=False, inplace=True)
+        df_feat_importance = df_feat_importance.sort_values(by='Pcorr', ascending=False)
         # Return
         return df_feat_importance
 
@@ -387,7 +387,7 @@ class hnet():
         """
         # Make plot counts significant associations per label
         df = pd.DataFrame((self.results['simmatLogP']>0).sum(axis=1), columns=['Psum'])
-        df.reset_index(drop=False, inplace=True)
+        df = df.reset_index(drop=False)
         c = colourmap.fromlist(self.results['labx'])[0]
         plt.figure(figsize=figsize)
         plt.scatter(np.arange(0, len(df.values)), df['Psum'].values, color=c, s=marker_size)
@@ -926,8 +926,8 @@ class hnet():
         # Keep only lines with pvalues
         df_rules = df_rules.dropna(how='any', subset=['Pfisher'])
         # Sort
-        df_rules.sort_values(by=['Pfisher'], ascending=True, inplace=True)
-        df_rules.reset_index(inplace=True, drop=True)
+        df_rules = df_rules.sort_values(by=['Pfisher'], ascending=True)
+        df_rules = df_rules.reset_index(drop=True)
         return df_rules
 
     def import_example(self, data='titanic', url=None, sep=','):

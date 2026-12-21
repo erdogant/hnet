@@ -471,7 +471,7 @@ def _post_processing(simmat_padj, nr_succes_pop_n, simmat_labx, alpha, multtest,
     # Remove variables for which both rows and columns are empty
     if dropna: [simmat_padj, simmat_labx] = _drop_empty(simmat_padj, simmat_labx)
     # Fill empty fields
-    if fillna: simmat_padj.fillna(1, inplace=True)
+    if fillna: simmat_padj = simmat_padj.fillna(1)
     # Remove those with P>alpha, to prevent unnecessarily edges
     simmat_padj[simmat_padj > alpha] = 1
     # Convert P-values to -log10 scale
@@ -612,7 +612,7 @@ def _preprocessing(df, dtypes='pandas', y_min=10, perc_min_num=0.8, excl_backgro
     df.columns = df.columns.astype(str)
     df.columns = df.columns.str.strip()
     df.columns = make_elements_unique(df.columns.values)
-    df.reset_index(drop=True, inplace=True)
+    df = df.reset_index(drop=True)
 
     # Convert bool columns to integer values
     df, dtypes, excl_background = _bool_processesing(df, dtypes, excl_background=excl_background)

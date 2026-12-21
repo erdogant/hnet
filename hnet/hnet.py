@@ -924,7 +924,7 @@ class hnet():
             df_rules.at[i, 'Pfisher'] = combine_pvalues(simmatP.iloc[i, idx].values, method='fisher')[1]
     
         # Keep only lines with pvalues
-        df_rules.dropna(how='any', subset=['Pfisher'], inplace=True)
+        df_rules = df_rules.dropna(how='any', subset=['Pfisher'])
         # Sort
         df_rules.sort_values(by=['Pfisher'], ascending=True, inplace=True)
         df_rules.reset_index(inplace=True, drop=True)

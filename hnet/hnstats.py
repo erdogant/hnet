@@ -61,10 +61,10 @@ def _compute_significance(df, y, dtypes, specificity=None):
                 datacOnehot = pd.get_dummies(datac)
                 # Remove background column if 2 columns of which 0.0 also there
                 if (datacOnehot.shape[1]==2) & (np.any(np.isin(datacOnehot.columns, '0.0'))):
-                    datacOnehot.drop(labels=['0.0'], axis=1, inplace=True)
+                    datacOnehot = datacOnehot.drop(labels=['0.0'], axis=1)
                 # Remove False background column if 2 columns and False
                 if (datacOnehot.shape[1]==2) & (np.any(np.isin(datacOnehot.columns, False))):
-                    datacOnehot.drop(labels=[False], axis=1, inplace=True)
+                    datacOnehot = datacOnehot.drop(labels=[False], axis=1)
                 # Run over all unique entities/cats in column for target vlue
 
                 for k in range(0, datacOnehot.shape[1]):
@@ -408,7 +408,7 @@ def _remove_columns_without_dtype(df, dtypes):
         Iloc = np.isin(dtypes, '')
         if np.any(Iloc):
             remcols=df.columns[Iloc].values
-            df.drop(columns=remcols, inplace=True)
+            df = df.drop(columns=remcols)
             dtypes=list(np.array(dtypes)[(Iloc==False)])
             logger.info('%.0f columns are removed.' %(len(remcols)))
 
@@ -433,8 +433,8 @@ def _drop_empty(df, Xlabx):
                 droplabel.append(col)
     # Remove labels from the original df
     Xlabx = Xlabx[np.isin(dfO.columns, droplabel) == False]
-    dfO.drop(labels=droplabel, axis=0, inplace=True)
-    dfO.drop(labels=droplabel, axis=1, inplace=True)
+    dfO = dfO.drop(labels=droplabel, axis=0)
+    dfO = dfO.drop(labels=droplabel, axis=1)
     return (dfO, Xlabx)
 
 # %% Setup columns in correct dtypes

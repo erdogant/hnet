@@ -1,3 +1,12 @@
+<div align="center">
+
+<a href="https://github.com/erdogant/hnet">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/erdogant/hnet/master/docs/figs/logo.png">
+    <img src="https://raw.githubusercontent.com/erdogant/hnet/master/docs/figs/logo.png" alt="hnet logo" width="300">
+  </picture>
+</a>
+
 [![Python](https://img.shields.io/pypi/pyversions/hnet)](https://img.shields.io/pypi/pyversions/hnet)
 [![Pypi](https://img.shields.io/pypi/v/hnet)](https://pypi.org/project/hnet/)
 [![Docs](https://img.shields.io/badge/Sphinx-Docs-Green)](https://erdogant.github.io/hnet/)
@@ -12,17 +21,12 @@
 [![Medium](https://img.shields.io/badge/Medium-Blog-black)](https://erdogant.github.io/hnet/pages/html/Documentation.html#medium-blog)
 [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://erdogant.github.io/hnet/pages/html/Documentation.html#colab-notebook)
 [![Donate](https://img.shields.io/badge/Support%20this%20project-grey.svg?logo=github%20sponsors)](https://erdogant.github.io/hnet/pages/html/Documentation.html#)
-<!---[![BuyMeCoffee](https://img.shields.io/badge/buymea-coffee-yellow.svg)](https://www.buymeacoffee.com/erdogant)-->
-<!---[![Coffee](https://img.shields.io/badge/coffee-black-grey.svg)](https://erdogant.github.io/donate/?currency=USD&amount=5)-->
 
-<div>
-<a href="https://erdogant.github.io/hnet/"><img src="https://github.com/erdogant/hnet/blob/master/docs/figs/logo.png" width="200" align="left" /></a>
 hnet is a Python package for probability density fitting of univariate distributions for random variables.
 The hnet library can determine the best fit for over 90 theoretical distributions. The goodness-of-fit test is used to score for the best fit and after finding the best-fitted theoretical distribution, the loc, scale, and arg parameters are returned.
 It can be used for parametric, non-parametric, and discrete distributions. ⭐️Star it if you like it⭐️
-</div>
 
----
+</div>
 
 ### Key Features
 

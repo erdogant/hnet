@@ -124,7 +124,7 @@ def _prob_ranksums(datac, yc, specificity=None):
     out['nr_not_succes_pop_n']=np.sum(yc==False)
     out['dtype']='numerical'
 
-    if np.isnan(zscore) is False and np.sign(zscore)>0:
+    if zscore>0:
         getsign='high_'
     else:
         getsign='low_'

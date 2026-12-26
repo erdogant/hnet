@@ -187,3 +187,13 @@ def test_enrichment():
     out1 = hnet.enrichment(df.astype(bool), y=df.iloc[:,0].values)
     out2 = hnet.enrichment(df.astype(bool), y=df.iloc[:,0].values, dtypes=np.array(['bool']*df.shape[1]))
     assert np.all(out1.values==out2.values)
+
+def test_enrichment_numeric_direction():
+    # Values are higher in class 1, and lower in class 2, compared to the other samples.
+    y = np.repeat([0, 1, 2], 50)
+    df = pd.DataFrame({'value': np.arange(150) % 50 + np.repeat([100., 200., 0.], 50)})
+    out = hnet.enrichment(df, y=y, dtypes=['num']).set_index('y')
+    assert out.loc['1', 'zscore'] > 0
+    assert out.loc['1', 'category_label'] == 'high_224.5'
+    assert out.loc['2', 'zscore'] < 0
+    assert out.loc['2', 'category_label'] == 'low_24.5'
